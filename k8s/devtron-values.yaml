@@ -1,0 +1,47 @@
+# Parameter-shaped Devtron deployment values for the echo-check module.
+# The deploy runbook fills in the image repository/tag and host, then applies.
+replicaCount: 1
+
+image:
+  repository: <IMAGE_REPOSITORY>
+  tag: <IMAGE_TAG>
+  pullPolicy: IfNotPresent
+
+ContainerPort:
+  - name: http
+    port: 8000
+    servicePort: 8211
+
+service:
+  type: ClusterIP
+
+EnvVariables:
+  - name: BASE_PATH
+    value: /echo-check
+
+LivenessProbe:
+  Path: /health
+  port: 8000
+  initialDelaySeconds: 10
+  periodSeconds: 10
+
+ReadinessProbe:
+  Path: /health
+  port: 8000
+  initialDelaySeconds: 5
+  periodSeconds: 10
+
+resources:
+  limits:
+    cpu: 250m
+    memory: 256Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+ingress:
+  enabled: true
+  className: nginx
+  host: <HOST>
+  path: /echo-check
+  pathType: Prefix

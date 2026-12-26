@@ -1,0 +1,7 @@
+slug: echo-check
+name: Echo Check
+path: /echo-check
+port: 8211
+dev: make dev
+# Stateless, single-container module — no stateful dependencies.
+deps: []
